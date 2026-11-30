@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio Trần Ánh Nhuận</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lexend:wght@500;600;700&display=swap">
+<style>
+/* Layout: dark hero band, then sections as a label column + content column; stacks on phones. */
+:root{
+  --bg:#F3F7FC; --surface:#FFFFFF; --ink:#0E1B33; --muted:#53627C; --line:#D6E0EE;
+  --accent:#0B58B8; --accent-soft:#E4EEFA; --hero-bg:#0A3C86; --hero-fg:#FFFFFF; --hero-muted:#BBD0EE; --hero-line:#4C78B8; --hero-hover:#134C9E;
+  --warm:#C8381C; --warm-soft:#FDE9E4; --on-accent:#FFFFFF;
+  --f-head:"Lexend","Be Vietnam Pro",system-ui,sans-serif; --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#08111F; --surface:#0F1C33; --ink:#E7EDF7; --muted:#9DAEC8; --line:#22344F;
+  --accent:#5FA2F0; --accent-soft:#12284A; --hero-bg:#0A3C86; --warm:#FF8A6B; --warm-soft:#3A1A14; --on-accent:#06182F; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#08111F; --surface:#0F1C33; --ink:#E7EDF7; --muted:#9DAEC8; --line:#22344F;
+  --accent:#5FA2F0; --accent-soft:#12284A; --hero-bg:#0A3C86; --warm:#FF8A6B; --warm-soft:#3A1A14; --on-accent:#06182F; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--hero-bg);color:var(--hero-fg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);padding-bottom:2.5rem}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-muted);margin:0 0 .75rem}
+.hero h1{font-size:clamp(2.1rem,6vw,3.4rem);font-weight:700;line-height:1.1}
+.hero .lead{max-width:62ch;font-size:1.1rem;color:var(--hero-fg);margin:1rem 0 0}
+.contact{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:1.5rem 0 0;padding:0;list-style:none;color:var(--hero-muted);font-size:.95rem}
+.contact b{color:var(--hero-fg);font-weight:600}
+.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.75rem}
+.toc a{color:var(--hero-fg);text-decoration:none;border:1px solid var(--hero-line);border-radius:999px;padding:.35rem .9rem;font-size:.9rem}
+.toc a:hover{background:var(--hero-hover)}
+section{padding-block:3rem;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:1.5rem 3rem}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.label h2{font-size:1.35rem;line-height:1.25}
+.label p{color:var(--muted);font-size:.9rem;margin:.5rem 0 0}
+.tag{display:inline-block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--warm);background:var(--warm-soft);padding:.15rem .6rem;border-radius:4px;margin-bottom:.6rem;font-weight:600}
+.content>*+*{margin-top:1.25rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.85rem 1rem}
+.stat b{display:block;font-family:var(--f-head);font-size:1.5rem;color:var(--accent);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--muted)}
+dl.facts{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+dl.facts>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:.25rem 1.25rem;padding:.9rem 1.1rem}
+dl.facts>div+div{border-top:1px solid var(--line)}
+dl.facts dt{font-weight:600;font-size:.92rem}
+dl.facts dd{margin:0}
+dl.facts ul{margin:0;padding-left:1.15rem}
+dl.facts li+li{margin-top:.3rem}
+@media (max-width:560px){dl.facts>div{grid-template-columns:minmax(0,1fr)}}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:.92rem;padding:.55rem 1.1rem;border-radius:6px;background:var(--accent);color:var(--on-accent)}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:1.5rem 2.5rem;align-items:start}
+.portrait{margin:0;order:2}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:3px solid var(--hero-line);background:var(--hero-hover)}
+@media (max-width:640px){.hero-row{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;width:140px}}
+.vid-note{font-size:.9rem;color:var(--muted);margin-top:.6rem}
+.points{display:grid;gap:.75rem}
+.point{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem}
+.point h3{font-size:1rem;margin-bottom:.25rem}
+.point p{margin:0;color:var(--muted)}
+.note{background:var(--accent-soft);border-radius:8px;padding:.9rem 1.1rem;font-size:.95rem}
+.video{background:#000;border-radius:8px;overflow:hidden;max-width:360px}
+.video video{display:block;width:100%;height:auto}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.85rem 1.1rem}
+summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:.75rem}
+.script{border-left:3px solid var(--accent);padding-left:1rem;margin:.5rem 0;color:var(--ink)}
+.qa{width:100%;border-collapse:collapse;font-size:.92rem}
+.qa th,.qa td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-top:1px solid var(--line)}
+.qa th{font-size:.8rem;color:var(--muted);font-weight:600;border-top:0}
+.scroll{overflow-x:auto}
+footer{padding-block:2rem;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-row">
+    <figure class="portrait"><img src="media/portrait.jpg" alt="Ảnh chân dung Trần Ánh Nhuận" width="432" height="540"></figure>
+    <div>
+    <p class="eyebrow">Portfolio ứng tuyển · M-GEN Business Internship, MISA</p>
+    <h1>Trần Ánh Nhuận</h1>
+    <p class="lead">Sinh viên năm cuối ngành Quản trị Kinh doanh, Đại học Sài Gòn, muốn theo nghề bán hàng B2B. Em chưa có kinh nghiệm bán hàng chính thức, nên trang này cho xem những việc em đã làm thật: một dự án khởi nghiệp có khách hàng, đối tác và 200 chai bán thử, một bài thuyết trình về MISA AMIS và MISA AVA, và một video dự án Google Student Ambassador.</p>
+    <ul class="contact">
+      <li><b>Điện thoại</b> 0927 753 421</li>
+      <li><b>Email</b> anhnhuan2519@gmail.com</li>
+      <li><b>Nơi ở</b> TP. Hồ Chí Minh</li>
+    </ul>
+    <nav class="toc" aria-label="Mục lục">
+      <a href="#velia">Dự án Velia</a>
+      <a href="#misa">Thuyết trình MISA AMIS</a>
+      <a href="#gsa">Video Google Student Ambassador</a>
+      <a href="#b2b">Luyện bán hàng B2B</a>
+    </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="velia"><div class="wrap grid">
+  <div class="label"><span class="tag">Thực chiến</span><h2>Velia: gel rửa tay khô bỏ túi</h2><p>Dự án khởi nghiệp nhóm 5 người, 2026. Em phụ trách tài chính và xúc tiến.</p></div>
+  <div class="content">
+    <div class="stats">
+      <div class="stat"><b>151</b><span>phản hồi khảo sát trong 6 ngày</span></div>
+      <div class="stat"><b>200</b><span>chai bán thử</span></div>
+      <div class="stat"><b>5.000.000đ</b><span>doanh thu (200 × 25.000đ)</span></div>
+      <div class="stat"><b>9/10</b><span>điểm thuyết trình dự án</span></div>
+    </div>
+    <p>Velia gồm gel rửa tay khô bỏ túi với 3 mùi (Dưa Hoàng Kim, Trà Xanh, Chanh Sả) và túi refill. Nhóm tham gia cuộc thi khởi nghiệp Be Startup 2026 của Trường Đại học Sài Gòn và có giấy chứng nhận tham gia của Ban tổ chức.</p>
+    <dl class="facts">
+      <div><dt>Em làm gì</dt><dd>Phụ trách tài chính và xúc tiến: dự trù chi phí marketing, viết Mục 1, Mục 6 và tổng hợp đề cương cuối cùng (tối đa 10 trang, nộp đúng hạn). Em cũng đăng bài, thiết kế poster và video cho website và fanpage, dựng bằng các công cụ AI.</dd></div>
+      <div><dt>Hiểu khách hàng</dt><dd><ul>
+        <li>Cùng nhóm làm khảo sát Google Form từ 01 đến 06/10/2026: 137 học sinh, sinh viên và 14 người đi làm.</li>
+        <li>Chia khách thành hai nhóm (12–22 tuổi; người đi làm hay di chuyển) vì nhu cầu khác nhau. Chỉ hỏi người đi làm về túi refill.</li>
+        <li>Kết quả: mùi Dưa Hoàng Kim và Chanh Sả được chọn nhiều nhất, mức giá khách chấp nhận dao động từ 20.000đ đến 30.000đ.</li></ul></dd></div>
+      <div><dt>Làm việc với đối tác</dt><dd><ul>
+        <li>Đối tác gia công mỹ phẩm Labcos thử nghiệm, hoàn thiện công thức và gia công. Nhóm cũng liên hệ nhà cung cấp chai, nắp, nhãn để lấy báo giá.</li>
+        <li>Bài học khi đọc báo giá: phải hiểu báo giá tính theo đơn vị nào (mỗi kg hay mỗi chai) để ra đúng giá gia công, không làm sai giá bán và bị lỗ. Báo giá phải được ký và duyệt mẫu trước khi gia công đồng loạt cả lô.</li></ul></dd></div>
+      <div><dt>Giá và kênh bán</dt><dd>Giá lẻ 25.000đ/chai 30ml, combo 3 chai 70.000đ, túi refill 100ml 59.000đ (dựa trên khảo sát). Vốn tự có 10 triệu đồng, kế hoạch bán 12 tháng. Bán trực tiếp tại trường cấp 2, cấp 3, điểm bán tạp hóa, fanpage và website.</dd></div>
+      <div><dt>Sau khi bán</dt><dd>Khách phản hồi qua fanpage, nhờ đó nhóm nắm được ý kiến và biết cách giữ chân khách hàng. Fanpage có 105 người theo dõi (26/10/2026).</dd></div>
+    </dl>
+    <div class="btns">
+      <a class="btn" href="https://anhnhuan-rgb.github.io/velia-web-2026/" target="_blank" rel="noopener">Xem website Velia</a>
+      <a class="btn alt" href="https://www.facebook.com/share/1A9b7hcAof/" target="_blank" rel="noopener">Xem fanpage Velia</a>
+    </div>
+    <p class="note"><b>Liên hệ với bán hàng B2B.</b> Hỏi báo giá cho đủ hạng mục giống như tìm hiểu ngân sách trước khi báo giá cho khách doanh nghiệp. Hai nhóm khách cần hai cách nói chuyện khác nhau, và trong một doanh nghiệp vừa, giám đốc, kế toán trưởng và trưởng phòng kinh doanh cũng quan tâm đến những điều khác nhau.</p>
+  </div>
+</div></section>
+
+<section id="misa"><div class="wrap grid">
+  <div class="label"><span class="tag">Môn QTDN</span><h2>Thuyết trình: ứng dụng AI trong quản trị doanh nghiệp</h2><p>Em chọn MISA làm công ty, MISA AMIS làm công cụ quản trị và MISA AVA làm AI agent.</p></div>
+  <div class="content">
+    <p>Trong môn QTDN, em thuyết trình về ứng dụng AI trong quản trị doanh nghiệp, lấy MISA làm trường hợp nghiên cứu. Em trình bày vì sao doanh nghiệp nên dùng phần mềm MISA theo ba ý.</p>
+    <div class="points">
+      <div class="point"><h3>Phù hợp với mọi quy mô doanh nghiệp</h3><p>MISA có nhiều gói giải pháp quản trị khác nhau, doanh nghiệp được chọn đúng gói mình cần thay vì mua cả hệ thống.</p></div>
+      <div class="point"><h3>Đáng tin cậy</h3><p>MISA được cơ quan nhà nước cấp chứng nhận, nên doanh nghiệp yên tâm khi giao dữ liệu kế toán và hóa đơn cho phần mềm.</p></div>
+      <div class="point"><h3>Giải quyết bài toán đồng bộ dữ liệu</h3><p>Nhiều doanh nghiệp có hệ thống ERP rời rạc, kế toán một nơi, bán hàng một nơi, nhân sự một nơi. MISA AMIS gom về một nền tảng, mọi phòng ban cùng nhìn một số liệu.</p></div>
+    </div>
+    <p>Với AI, em giới thiệu MISA AVA như một AI agent: không chỉ trả lời câu hỏi như chatbot mà hỗ trợ làm các chuỗi việc nghiệp vụ trong doanh nghiệp.</p>
+    <p class="note"><b>Em rút ra cho nghề bán hàng.</b> Khi nói chuyện với khách doanh nghiệp, nên bắt đầu từ bài toán của họ (số liệu lệch, dữ liệu rời rạc) rồi mới nói đến tính năng.</p>
+  </div>
+</div></section>
+
+<section id="gsa"><div class="wrap grid">
+  <div class="label"><span class="tag">Sáng tạo</span><h2>Google Student Ambassador 2026</h2><p>Vượt qua vòng 1, thực hiện video vòng 2.</p></div>
+  <div class="content">
+    <p>Video 90 giây em tự viết kịch bản và thực hiện cho vòng 2. Video có phần giới thiệu bản thân, một vật dụng gắn với trường, nét đặc sắc của Trường Đại học Sài Gòn (chuyến xe đoàn viên đưa sinh viên về quê ăn Tết) và ý tưởng chiến dịch 7 ngày dùng Gemini giúp sinh viên ôn thi, truyền thông qua fanpage khoa và nhóm sinh viên.</p>
+    <div class="video">
+      <video id="gsa-video" controls preload="metadata" playsinline poster="media/gsa-poster.jpg" src="media/gsa-vong2.mp4" aria-label="Video dự án Google Student Ambassador vòng 2 của Trần Ánh Nhuận"></video>
+    </div>
+    <p class="vid-note">Không xem được video trong trang? <a href="media/gsa-vong2.mp4" target="_blank" rel="noopener">Mở video ở tab mới</a>.</p>
+    <script>
+    (function(){
+      var v=document.getElementById('gsa-video'); if(!v) return; var retried=false;
+      v.addEventListener('error',function(){
+        if(retried) return; retried=true;
+        try{
+          fetch('media/gsa-vong2.mp4').then(function(r){return r.blob();}).then(function(b){
+            v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'})); v.load();
+          }).catch(function(){});
+        }catch(e){}
+      });
+    })();
+    </script>
+  </div>
+</div></section>
+
+<section id="b2b"><div class="wrap grid">
+  <div class="label"><span class="tag">Tự luyện</span><h2>Luyện bán hàng B2B</h2><p>Tình huống giả định, em tự soạn để luyện cách hỏi và xử lý từ chối.</p></div>
+  <div class="content">
+    <details>
+      <summary>Kịch bản gọi Kế toán trưởng</summary>
+      <p class="script">"Dạ em chào chị [Tên], em là Nhuận gọi từ MISA ạ. Nhiều doanh nghiệp cùng quy mô với bên mình hay mất nhiều ngày cuối tháng để đối chiếu số liệu bán hàng với sổ sách. Chị cho em xin hai phút hỏi nhanh xem bên mình có gặp tình huống này không ạ? Hiện bên mình đối chiếu công nợ cuối tháng bằng cách nào ạ? ... Em xin gửi chị một trang tóm tắt và hẹn 20 phút xem thử thực tế, chiều mai hay thứ Sáu chị tiện hơn ạ?"</p>
+    </details>
+    <details>
+      <summary>Bốn câu hỏi khám phá</summary>
+      <div class="scroll"><table class="qa"><thead><tr><th>Tầng</th><th>Câu hỏi</th></tr></thead><tbody>
+        <tr><td>Hiện trạng</td><td>Hiện đội kinh doanh ghi thông tin khách hàng ở đâu ạ: Excel, Zalo hay phần mềm?</td></tr>
+        <tr><td>Vấn đề</td><td>Cuối tháng số của kinh doanh và kế toán có khi nào lệch nhau không ạ?</td></tr>
+        <tr><td>Hệ quả</td><td>Mỗi lần lệch như vậy bên mình mất khoảng bao nhiêu giờ để rà lại ạ?</td></tr>
+        <tr><td>Giá trị</td><td>Nếu số liệu tự khớp, anh/chị muốn dùng thời gian tiết kiệm được cho việc gì trước ạ?</td></tr>
+      </tbody></table></div>
+    </details>
+    <details>
+      <summary>Ba tình huống từ chối</summary>
+      <div class="scroll"><table class="qa"><thead><tr><th>Khách nói</th><th>Em trả lời</th></tr></thead><tbody>
+        <tr><td>"Giá đắt quá."</td><td>"Dạ em hiểu ạ. Anh/chị đang so với phương án nào để em so cho công bằng? Ngoài tiền phần mềm, mỗi tháng bên mình tốn bao nhiêu giờ làm số liệu thủ công ạ?"</td></tr>
+        <tr><td>"Gửi mail đi, tôi xem."</td><td>"Dạ em gửi ngay ạ. Để gửi đúng nội dung, bên mình quan tâm kế toán hay quản lý bán hàng hơn ạ?"</td></tr>
+        <tr><td>"Bên tôi dùng Excel ổn rồi."</td><td>"Dạ Excel tốt ạ, em không đề nghị bỏ ngay. Em chỉ hỏi phần nào hiện chưa như ý để xem có hỗ trợ thêm được không ạ?"</td></tr>
+      </tbody></table></div>
+    </details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Trần Ánh Nhuận · 0927 753 421 · anhnhuan2519@gmail.com · TP. Hồ Chí Minh</div></footer>
+
+</body>
+</html>
